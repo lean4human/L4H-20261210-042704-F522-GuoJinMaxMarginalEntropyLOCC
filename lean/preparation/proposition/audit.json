@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The measured Fin n is empty when n is zero. For n positive and d zero the amplitude index is empty, so normalization fails.",
+      "clause": "state-domain",
+      "conclusion": "Every normalized ket of the stated common finite local dimension is available as an input to the average inequality.",
+      "definitions": "A function from configurations Fin n → Fin d to complex amplitudes represents the pure tensor-product ket in fixed local bases.",
+      "dependencies": "The coordinate basis, finite sum and Complex.normSq in Mathlib supply the tensor-state representation and Born norm.",
+      "hypotheses": "The sum of Complex.normSq over all configurations equals one, giving exactly the norm-one requirement on the input ket.",
+      "nonvacuity": "For each positive party count and local dimension, a single basis ket has squared norm one and can be used with the identity instrument.",
+      "quantifiers": "The target universally quantifies the party count and common local dimension and the state amplitudes, with a separately bound arbitrary measured party.",
+      "scope_and_credit": "Equation (189) of the Guo–Jin review concerns multipartite pure states here. The frozen test explicitly uses square operators and a common local dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single party the complementary tensor factor is trivial and the marginal is the ket projector. Zero eigenvalues of reduced states are allowed.",
+      "clause": "marginal",
+      "conclusion": "The entrywise sum is the partial trace of the rank-one state over every party except the indexed party.",
+      "definitions": "Fixing x i = a and replacing only that coordinate by b pairs two amplitudes with identical complementary configurations. Star conjugates the second amplitude.",
+      "dependencies": "This uses Mathlib finite sums, entrywise complex conjugation, Function.update and CStarMatrix.ofMatrix.",
+      "hypotheses": "The same norm-one input, or a positive-probability normalized branch, supplies amplitudes for a positive semidefinite trace-one reduced matrix.",
+      "nonvacuity": "Basis states give trace-one marginals and admissible entangled inputs can give mixed marginals, so the reduction has its usual physical range.",
+      "quantifiers": "The marginal function is defined for each party and every pair of row and column indices in its local basis.",
+      "scope_and_credit": "The reduction agrees with the paper’s pure-state partial trace in Eq. (5) and the single-party reduced matrices in Eq. (189).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero eigenvalue the factor of that eigenvalue makes its spectral term zero. A one-dimensional normalized marginal has entropy zero.",
+      "clause": "entropy-maximum",
+      "conclusion": "The finite real supremum is the maximum of the von Neumann entropies of the single-party reduced matrices.",
+      "definitions": "On the positive semidefinite marginal, the real trace of the matrix times its functional-calculus logarithm, negated and divided by Real.log 2, gives entropy in bits.",
+      "dependencies": "Mathlib supplies Matrix.trace, CFC.log, Real.log and the real supremum. The upstream helpers for specific evaluations are confined to Solution dependencies.",
+      "hypotheses": "Normalization guarantees density matrices, and n positive in any physical instrument instance makes the finite index set nonempty.",
+      "nonvacuity": "Entangled pure states can have positive marginal entropy and normalized basis product states have zero marginal entropy.",
+      "quantifiers": "The real supremum ranges over every Fin n party for each normalized state used by the inequality.",
+      "scope_and_credit": "The review defines the base-two entropy on p. 14 and places h = S in the first row of Table 16. Equation (189) takes the maximum over parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With positive d the identity is nonzero, so a zero-outcome family cannot meet completeness. Individual zero Kraus matrices may occur.",
+      "clause": "local-instrument",
+      "conclusion": "The instrument is one finite local measurement of the sort admitted under LOCC and yields the branches used downstream.",
+      "definitions": "The local action contracts the measured coordinate with the corresponding matrix row and leaves every other coordinate fixed.",
+      "dependencies": "Matrix multiplication, conjugate transpose, the matrix identity and the finite sum express the condition directly in Mathlib.",
+      "hypotheses": "The sum of the conjugate transpose times the operator over Fin m is the identity matrix, fixing the trace-preserving completeness condition.",
+      "nonvacuity": "The identity operator as the single outcome satisfies completeness for every positive local dimension and party count.",
+      "quantifiers": "Every finite Kraus family and every measured party are universally quantified, with each Kraus matrix indexed by the same finite local basis.",
+      "scope_and_credit": "Equation (2) and the discussion of local operations on p. 11 support this specialization of the §9.4 LOCC setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditional takes value zero for precisely the dropped zero-probability branches, where conditional normalization is unnecessary.",
+      "clause": "branch-weight-normalization",
+      "conclusion": "The contribution is zero at probability zero and otherwise the outcome probability times the maximum marginal entropy of the normalized output.",
+      "definitions": "The probability is the finite squared norm of the unnormalized branch. Multiplication by the complex-cast inverse real square root gives the normalized ket.",
+      "dependencies": "Mathlib supplies Complex.normSq, Real.sqrt, complex scalar multiplication and the finite sum used in the branch expression.",
+      "hypotheses": "Kraus completeness with norm-one input gives a probability distribution. At a nonzero squared norm the real square root is positive.",
+      "nonvacuity": "An identity outcome yields probability one. Adding a zero Kraus operator yields a valid instance with a probability-zero outcome.",
+      "quantifiers": "Each outcome is drawn from Fin m, and its probability and output ket are determined by the input and its Kraus operator.",
+      "scope_and_credit": "The weights and normalized conditional outcomes are the one-party Kraus realization of the probabilistic LOCC convention of Eq. (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is covered by the weak inequality, and a zero-probability result contributes zero without imposing any condition on its normalized state.",
+      "clause": "positive-inequality",
+      "conclusion": "The exact direction is the weighted sum less than or equal to the input maximum, which expresses average nonincrease.",
+      "definitions": "Each result has its own single-party maximum inside the finite weighted sum. The right side is the same maximum applied to the input ket.",
+      "dependencies": "The frozen target imports Mathlib and uses the local definitions above. The separately pinned upstream result has type negation of the renamed claim.",
+      "hypotheses": "The norm-one and completeness hypotheses are the two antecedents. The average uses the zero-weight convention from the frozen assumptions.",
+      "nonvacuity": "The identity instrument attains equality. The fixed complete local projector family produces a strict violation on a valid four-party input.",
+      "quantifiers": "For every norm-one input and every complete local instrument the proposed inequality compares the aggregate over all measurement results to the input value.",
+      "scope_and_credit": "Guo and Jin’s review states the §9.4 conjecture. The target instantiates its h = S case on one finite local measurement and the refutation is due to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd9ef29acc740d9e7c17488024030d9272871e0cc731b9ff1ddd4ea0407459a1",
+  "repository": "lean4human/L4H-20261210-042704-F522-GuoJinMaxMarginalEntropyLOCC",
+  "reviewer_operation": "site-review-gDfkQhOBbhRO18s7aEz9DZt6iFQ5wiE23kqdN9ODbqQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README supplies the full single-measurement question and assumptions. I checked those passages against the review’s Eq. (189), Table 16 and the conjecture paragraph of §9.4, with Eq. (3) for probabilistic LOCC and p. 14 for the entropy. The clauses account for the state domain and reduction, maximum in bits, complete one-party instrument, branch probabilities and normalization, and positive average inequality. The frozen Lean target preserves these obligations, and this explicitly delimited test suffices for refuting the broader LOCC conjecture.",
+  "source_digest": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d",
+  "target_id": "proposition"
+}

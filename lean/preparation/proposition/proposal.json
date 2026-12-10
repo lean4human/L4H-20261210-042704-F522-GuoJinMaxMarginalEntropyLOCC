@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi$ be a normalized pure state of $n$ parties, each with local Hilbert space $\\mathbb{C}^d$. For each party $i$, let $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$ be its reduced density matrix. Define",
+      "id": "state-domain",
+      "lean_fragment": "  ∀ (n d m : ℕ) (ψ : ((Fin n → Fin d) → ℂ)) (i : Fin n) (K : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    (∑ x, Complex.normSq (ψ x)) = 1 → ∑ r, (K r)ᴴ * K r = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\psi$ be a normalized pure state of $n$ parties, each with local Hilbert space $\\mathbb{C}^d$. For each party $i$, let $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$ be its reduced density matrix. Define",
+      "id": "marginal",
+      "lean_fragment": "noncomputable def guoJinLOCCMarginal {n d : ℕ} (ψ : ((Fin n → Fin d) → ℂ)) (i : Fin n) : CStarMatrix (Fin d) (Fin d) ℂ :=\n  CStarMatrix.ofMatrix fun a b => ∑ x : Fin n → Fin d, if x i = a then ψ x * star (ψ (Function.update x i b)) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM(\\psi)=\\max_{1\\le i\\le n} S\\bigl(\\rho_i(\\psi)\\bigr),\n\\qquad S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$",
+      "id": "entropy-maximum",
+      "lean_fragment": "noncomputable def guoJinLOCCMaxMarginalEntropy {n d : ℕ} (ψ : ((Fin n → Fin d) → ℂ)) : ℝ :=\n  ⨆ i : Fin n, -(Matrix.trace (guoJinLOCCMarginal ψ i * CFC.log (guoJinLOCCMarginal ψ i))).re / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The physical parameters $n,d,m\\ge 1$ are arbitrary. The measurement satisfies $\\sum_{r=1}^m K_r^\\dagger K_r=I_d$. Here $(K_r)_j$ acts by $K_r$ on party $j$ and by the identity on every other party. Use the spectral convention $0\\log_2 0=0$ and give zero-probability outcomes weight zero. This is the $h=S$ case of Eq. (189) tested on a single local measurement, which is an allowed operation under local operations and classical communication (LOCC).",
+      "id": "local-instrument",
+      "lean_fragment": "noncomputable def guoJinLOCCApplyLocal {n d : ℕ} (K : Matrix (Fin d) (Fin d) ℂ) (i : Fin n) (ψ : ((Fin n → Fin d) → ℂ)) : ((Fin n → Fin d) → ℂ) :=\n  fun x => ∑ a, K (x i) a * ψ (Function.update x i a)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n d m : ℕ) (ψ : ((Fin n → Fin d) → ℂ)) (i : Fin n) (K : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    (∑ x, Complex.normSq (ψ x)) = 1 → ∑ r, (K r)ᴴ * K r = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any party $j$ and a finite local measurement with Kraus operators $K_1,\\ldots,K_m$ acting on that party. Write $\\phi_r=(K_r)_j\\psi$ for the unnormalized outcome vector and $p_r=\\|\\phi_r\\|^2$ for its probability. When $p_r>0$, put $\\psi_r=\\phi_r/\\sqrt{p_r}$. Is it always true that",
+      "id": "branch-weight-normalization",
+      "lean_fragment": "      (∑ r, if (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) = 0 then 0 else\n        (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) *\n          guoJinLOCCMaxMarginalEntropy (((Real.sqrt ((∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x))))⁻¹ : ℂ) • guoJinLOCCApplyLocal (K r) i ψ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{r:p_r>0}p_r\\,M(\\psi_r)\\ \\le\\ M(\\psi).\n$$",
+      "id": "positive-inequality",
+      "lean_fragment": "      (∑ r, if (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) = 0 then 0 else\n        (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) *\n          guoJinLOCCMaxMarginalEntropy (((Real.sqrt ((∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x))))⁻¹ : ℂ) • guoJinLOCCApplyLocal (K r) i ψ))\n        ≤ guoJinLOCCMaxMarginalEntropy ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aed55f609152c5686196b33f1a63ad33c8470b07",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates average nonincrease on normalized pure states for a single complete local Kraus measurement and supports a fixed Lean refutation.",
+      "credit": "Yu Guo and Zhi-Xiang Jin state the conjecture in their review. TrureTuring supplies the fixed Lean refutation of its von Neumann entropy case.",
+      "motivation": "The maximum single-party entropy can select a different party in each outcome, so its probability-weighted behavior is a separate question from the behavior of an individual marginal.",
+      "statement": "Let $\\psi$ be a normalized pure state of $n$ parties, each with local Hilbert space $\\mathbb{C}^d$. For each party $i$, let $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$ be its reduced density matrix. Define\n\n$$\nM(\\psi)=\\max_{1\\le i\\le n} S\\bigl(\\rho_i(\\psi)\\bigr),\n\\qquad S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\n\nChoose any party $j$ and a finite local measurement with Kraus operators $K_1,\\ldots,K_m$ acting on that party. Write $\\phi_r=(K_r)_j\\psi$ for the unnormalized outcome vector and $p_r=\\|\\phi_r\\|^2$ for its probability. When $p_r>0$, put $\\psi_r=\\phi_r/\\sqrt{p_r}$. Is it always true that\n\n$$\n\\sum_{r:p_r>0}p_r\\,M(\\psi_r)\\ \\le\\ M(\\psi).\n$$",
+      "title": "Guo–Jin conjecture on maximum single-party entropy under LOCC"
+    },
+    "zh": {
+      "contribution": "冻结目标以单位纯态和一次完备的局部 Kraus 测量精确陈述平均不增，已有固定的 Lean 声明否证该目标。",
+      "credit": "Yu Guo 与 Zhi-Xiang Jin 的综述陈述该猜想。TrureTuring 提供冯诺依曼熵情形的固定 Lean 否证。",
+      "motivation": "各测量分支达到最大冯诺依曼熵的一方可以不同，因此逐分支取最大后作概率加权所得到的单调性需要单独检验。",
+      "statement": "设 $\\psi$ 是 $n$ 方的归一化纯态，每方的局部希尔伯特空间都是 $\\mathbb{C}^d$。第 $i$ 方的约化密度矩阵记为 $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$。定义\n\n$$\nM(\\psi)=\\max_{1\\le i\\le n} S\\bigl(\\rho_i(\\psi)\\bigr),\n\\qquad S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\n\n任取一方 $j$ 作有限结果的局部测量，其 Kraus 算符为 $K_1,\\ldots,K_m$。记 $\\phi_r=(K_r)_j\\psi$ 为未归一化的结果向量，$p_r=\\|\\phi_r\\|^2$ 为结果概率。当 $p_r>0$ 时，令 $\\psi_r=\\phi_r/\\sqrt{p_r}$。以下不等式是否总成立？\n\n$$\n\\sum_{r:p_r>0}p_r\\,M(\\psi_r)\\ \\le\\ M(\\psi).\n$$",
+      "title": "Guo–Jin 关于最大单方熵在 LOCC 下的单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042704-F522-GuoJinMaxMarginalEntropyLOCC",
+  "review_scope": {
+    "boundary_cases": "A measured party forces positive n. With n positive, normalization forces positive d. With d positive, completeness forces positive m. A zero-probability branch contributes zero and zero eigenvalues contribute zero to the entropy.",
+    "correspondence": {
+      "conclusion": "The probability-weighted mean of the maximal marginal entropies of normalized output branches is at most the input maximal marginal entropy.",
+      "correspondence": "The frozen README formulas match the coordinate partial trace, single-party action, Born weights, inverse-square-root normalization and ordering of maximum and averaging in the Lean target.",
+      "definitions": "The target represents the normalized pure ket by finite complex amplitudes, traces out all but one party, and computes minus the real trace of the weighted logarithm in bits before taking the party maximum.",
+      "hypotheses": "The target quantifies over arbitrary finite common local dimension, party and outcome counts, normalized pure inputs, measured parties and complete square Kraus families.",
+      "reviewer": "site-review-gDfkQhOBbhRO18s7aEz9DZt6iFQ5wiE23kqdN9ODbqQ",
+      "scope": "This registration tests the single-local-measurement common-dimension pure-state instance of the h = S conjecture. A strict violation in this class refutes the published average LOCC assertion.",
+      "source_statement": "Guo and Jin conjecture average LOCC nonincrease in §9.4, p. 88 of arXiv:2512.21992v1. Equation (189) and Table 16 on p. 87 specify the single-party maximum with the choice h = S."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, complex amplitudes, matrix operations, functional calculus and real suprema. The separate solution imports the specified TrureTuring revision.",
+    "domains": "Fin n → Fin d is the finite configuration type, and the amplitudes are complex. Fin n indexes parties, Fin m labels outcomes, and each Kraus operator is a square complex matrix on Fin d.",
+    "nonvacuity": "A basis vector and a single identity operator meet the hypotheses at arbitrary positive n and d. The cited disproof uses n = 4, d = 9 and m = 2 with a complete projective measurement.",
+    "preparer": "site-publication-aed55f609152c5686196b33f1a63ad33c8470b07",
+    "reviewer": "site-review-gDfkQhOBbhRO18s7aEz9DZt6iFQ5wiE23kqdN9ODbqQ",
+    "source_sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d",
+    "target_digest": "cd83ace68d03fa1b1f50aaeb7026e906640131181a635ae25e025b1833d5703f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu Guo",
+      "Zhi-Xiang Jin"
+    ],
+    "locator": "arXiv:2512.21992v1, §9.4, p. 88, the conjecture paragraph beginning “We denote the corresponding” and the sentence “we conjecture that”; Eq. (189) and Table 16 are on p. 87.",
+    "path": "README.md",
+    "prior_credit": "Guo and Jin state the LOCC conjecture in §9.4 of their review. The TrureTuring team gives a Lean refutation of the von Neumann entropy case, using four parties of local dimension nine and a single two-outcome projective measurement.",
+    "revision": "aed55f609152c5686196b33f1a63ad33c8470b07",
+    "sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d"
+  },
+  "source_digest": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d",
+  "sources": {
+    "README.md": {
+      "sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen _root_.Matrix\nopen scoped BigOperators ComplexOrder CStarAlgebra\n\nnoncomputable def guoJinLOCCMarginal {n d : ℕ} (ψ : ((Fin n → Fin d) → ℂ)) (i : Fin n) : CStarMatrix (Fin d) (Fin d) ℂ :=\n  CStarMatrix.ofMatrix fun a b => ∑ x : Fin n → Fin d, if x i = a then ψ x * star (ψ (Function.update x i b)) else 0\n\nnoncomputable def guoJinLOCCMaxMarginalEntropy {n d : ℕ} (ψ : ((Fin n → Fin d) → ℂ)) : ℝ :=\n  ⨆ i : Fin n, -(Matrix.trace (guoJinLOCCMarginal ψ i * CFC.log (guoJinLOCCMarginal ψ i))).re / Real.log 2\n\nnoncomputable def guoJinLOCCApplyLocal {n d : ℕ} (K : Matrix (Fin d) (Fin d) ℂ) (i : Fin n) (ψ : ((Fin n → Fin d) → ℂ)) : ((Fin n → Fin d) → ℂ) :=\n  fun x => ∑ a, K (x i) a * ψ (Function.update x i a)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n d m : ℕ) (ψ : ((Fin n → Fin d) → ℂ)) (i : Fin n) (K : Fin m → Matrix (Fin d) (Fin d) ℂ),\n    (∑ x, Complex.normSq (ψ x)) = 1 → ∑ r, (K r)ᴴ * K r = 1 →\n      (∑ r, if (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) = 0 then 0 else\n        (∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x)) *\n          guoJinLOCCMaxMarginalEntropy (((Real.sqrt ((∑ x, Complex.normSq (guoJinLOCCApplyLocal (K r) i ψ x))))⁻¹ : ℂ) • guoJinLOCCApplyLocal (K r) i ψ))\n        ≤ guoJinLOCCMaxMarginalEntropy ψ\n",
+    "state": "preparing",
+    "target_digest": "cd83ace68d03fa1b1f50aaeb7026e906640131181a635ae25e025b1833d5703f"
+  },
+  "target_id": "proposition"
+}
