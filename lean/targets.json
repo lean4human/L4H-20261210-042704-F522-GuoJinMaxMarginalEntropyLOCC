@@ -24,6 +24,30 @@
           "value": "此题检验各方熵的最大值能否作为平均意义下的纠缠单调量。达到最大值的那一方可以随测量结果而变化。"
         }
       },
+      "review": {
+        "boundary_cases": "A measured party forces positive n. With n positive, normalization forces positive d. With d positive, completeness forces positive m. A zero-probability branch contributes zero and zero eigenvalues contribute zero to the entropy.",
+        "correspondence": {
+          "conclusion": "The probability-weighted mean of the maximal marginal entropies of normalized output branches is at most the input maximal marginal entropy.",
+          "correspondence": "The frozen README formulas match the coordinate partial trace, single-party action, Born weights, inverse-square-root normalization and ordering of maximum and averaging in the Lean target.",
+          "definitions": "The target represents the normalized pure ket by finite complex amplitudes, traces out all but one party, and computes minus the real trace of the weighted logarithm in bits before taking the party maximum.",
+          "hypotheses": "The target quantifies over arbitrary finite common local dimension, party and outcome counts, normalized pure inputs, measured parties and complete square Kraus families.",
+          "reviewer": "site-review-gDfkQhOBbhRO18s7aEz9DZt6iFQ5wiE23kqdN9ODbqQ",
+          "scope": "This registration tests the single-local-measurement common-dimension pure-state instance of the h = S conjecture. A strict violation in this class refutes the published average LOCC assertion.",
+          "source_statement": "Guo and Jin conjecture average LOCC nonincrease in §9.4, p. 88 of arXiv:2512.21992v1. Equation (189) and Table 16 on p. 87 specify the single-party maximum with the choice h = S."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, complex amplitudes, matrix operations, functional calculus and real suprema. The separate solution imports the specified TrureTuring revision.",
+        "domains": "Fin n → Fin d is the finite configuration type, and the amplitudes are complex. Fin n indexes parties, Fin m labels outcomes, and each Kraus operator is a square complex matrix on Fin d.",
+        "evidence": {
+          "audit_sha256": "9583452a0b12840fdb315342d455406c9671f35597a7289b944093ff814b8bec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd9ef29acc740d9e7c17488024030d9272871e0cc731b9ff1ddd4ea0407459a1"
+        },
+        "nonvacuity": "A basis vector and a single identity operator meet the hypotheses at arbitrary positive n and d. The cited disproof uses n = 4, d = 9 and m = 2 with a complete projective measurement.",
+        "preparer": "site-publication-aed55f609152c5686196b33f1a63ad33c8470b07",
+        "reviewer": "site-review-gDfkQhOBbhRO18s7aEz9DZt6iFQ5wiE23kqdN9ODbqQ",
+        "source_sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d",
+        "target_digest": "cd83ace68d03fa1b1f50aaeb7026e906640131181a635ae25e025b1833d5703f"
+      },
       "source": {
         "authors": [
           "Yu Guo",
@@ -35,7 +59,7 @@
         "revision": "aed55f609152c5686196b33f1a63ad33c8470b07",
         "sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd83ace68d03fa1b1f50aaeb7026e906640131181a635ae25e025b1833d5703f"
     }
   }
