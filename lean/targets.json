@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042704-F522-GuoJinMaxMarginalEntropyLOCC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi$ be a normalized pure state of $n$ parties, each with local Hilbert space $\\mathbb{C}^d$. For each party $i$, let $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$ be its reduced density matrix. Define\n\n$$\nM(\\psi)=\\max_{1\\le i\\le n} S\\bigl(\\rho_i(\\psi)\\bigr),\n\\qquad S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\n\nChoose any party $j$ and a finite local measurement with Kraus operators $K_1,\\ldots,K_m$ acting on that party. Write $\\phi_r=(K_r)_j\\psi$ for the unnormalized outcome vector and $p_r=\\|\\phi_r\\|^2$ for its probability. When $p_r>0$, put $\\psi_r=\\phi_r/\\sqrt{p_r}$. Is it always true that\n\n$$\n\\sum_{r:p_r>0}p_r\\,M(\\psi_r)\\ \\le\\ M(\\psi).\n$$",
+          "title": "Guo–Jin conjecture on maximum single-party entropy under LOCC",
+          "value": "This tests whether the maximum of the single-party entropies is an entanglement monotone on average. The party attaining the maximum may depend on the measurement outcome."
+        },
+        "zh": {
+          "statement": "设 $\\psi$ 是 $n$ 方的归一化纯态，每方的局部希尔伯特空间都是 $\\mathbb{C}^d$。第 $i$ 方的约化密度矩阵记为 $\\rho_i(\\psi)=\\operatorname{Tr}_{\\ne i}(|\\psi\\rangle\\langle\\psi|)$。定义\n\n$$\nM(\\psi)=\\max_{1\\le i\\le n} S\\bigl(\\rho_i(\\psi)\\bigr),\n\\qquad S(\\rho)=-\\operatorname{Tr}(\\rho\\log_2\\rho).\n$$\n\n任取一方 $j$ 作有限结果的局部测量，其 Kraus 算符为 $K_1,\\ldots,K_m$。记 $\\phi_r=(K_r)_j\\psi$ 为未归一化的结果向量，$p_r=\\|\\phi_r\\|^2$ 为结果概率。当 $p_r>0$ 时，令 $\\psi_r=\\phi_r/\\sqrt{p_r}$。以下不等式是否总成立？\n\n$$\n\\sum_{r:p_r>0}p_r\\,M(\\psi_r)\\ \\le\\ M(\\psi).\n$$",
+          "title": "Guo–Jin 关于最大单方熵在 LOCC 下的单调性猜想",
+          "value": "此题检验各方熵的最大值能否作为平均意义下的纠缠单调量。达到最大值的那一方可以随测量结果而变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu Guo",
+          "Zhi-Xiang Jin"
+        ],
+        "locator": "arXiv:2512.21992v1, §9.4, p. 88, the conjecture paragraph beginning “We denote the corresponding” and the sentence “we conjecture that”; Eq. (189) and Table 16 are on p. 87.",
+        "path": "README.md",
+        "prior_credit": "Guo and Jin state the LOCC conjecture in §9.4 of their review. The TrureTuring team gives a Lean refutation of the von Neumann entropy case, using four parties of local dimension nine and a single two-outcome projective measurement.",
+        "revision": "aed55f609152c5686196b33f1a63ad33c8470b07",
+        "sha256": "580527f481b77669f2ddfe200c03dc776a75d1667f33abb2df3599099c3b215d"
+      },
+      "state": "preparing",
+      "target_digest": "cd83ace68d03fa1b1f50aaeb7026e906640131181a635ae25e025b1833d5703f"
+    }
+  }
 }
